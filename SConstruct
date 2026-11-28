@@ -55,6 +55,14 @@ sconsSetupFile = GetOption('setupfile')
 isrerun = GetOption('isrerun')
 skipcheck = GetOption('skipcheck')
 
+if 'C_STANDARD' not in env:
+    env['C_STANDARD'] = '17'
+    env['C_EXTENSIONS'] = 'ON'
+if not any(str(f).startswith('-std=') for f in env.Split(env.get('CFLAGS', []))):
+    c_ext = str(env.get('C_EXTENSIONS', 'ON')).upper() in ('ON', 'TRUE', '1', 'YES')
+    c_prefix = 'gnu' if c_ext else 'c'
+    env.AppendUnique(CFLAGS=['-std={0}{1}'.format(c_prefix, env['C_STANDARD'])])
+
 sconsConfigFile.setupScons(env,sconsSetupFile)
 #add some information that are necessary to build the framework such as specific includes, libpath and so on
 buildDir = env['PRJ_SCONS_BUILD']
