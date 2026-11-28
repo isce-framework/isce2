@@ -61,6 +61,7 @@ def containerize(a, ttyp, ctyp):
     """
     if not isinstance(a, str):
         return a
+    a = _strip_numpy_repr(a)
 
     #strip off the container indicator ('[', ']' for list, '(', ')' for tuple)
     if '[' in a:
@@ -96,6 +97,8 @@ def apply_type(value, dtype, ctype=None):
             ctype = traits[ctype]
         return containerize(value, dtype, ctype)
     else:
+        if isinstance(value, str):
+            value = _strip_numpy_repr(value)
         return dtype(value)
 
     print("dtype {} not in known traits".format(dtype))
