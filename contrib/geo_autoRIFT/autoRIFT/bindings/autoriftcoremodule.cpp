@@ -44,6 +44,7 @@
 #include "opencv2/imgproc/types_c.h"
 #include "opencv2/highgui/highgui.hpp"
 #include "opencv2/core/core.hpp"
+#define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION
 
 
 using namespace cv;
@@ -76,6 +77,7 @@ PyModuleDef moduledef = {
 PyMODINIT_FUNC
 PyInit_autoriftcore()
 {
+    import_array();
     PyObject* module = PyModule_Create(&moduledef);
     if (!module)
     {
